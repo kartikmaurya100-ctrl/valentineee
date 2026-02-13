@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Forever Valentine 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Parisienne&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary-color: #e31b6d;
+    --secondary-color: #ff99ac;
+    --bg-gradient: linear-gradient(135deg, #2e001f 0%, #680026 100%);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* PARTICLES */
+#particles {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: pink;
+    border-radius: 50%;
+    animation: float 12s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* CONTAINER */
+.container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    padding: 2rem;
+    border-radius: 20px;
+    width: 600px;
+    max-width: 95%;
+    text-align: center;
+    display: none;
+    flex-direction: column;
+}
+
+.container.active {
+    display: flex;
+}
+
+h1 {
+    font-family: 'Parisienne', cursive;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--secondary-color);
+}
+
+p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+/* BUTTONS */
+.btn {
+    padding: 12px 30px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(45deg, #ff3366, #ff6b6b);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* GALLERY */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* LETTER */
+.letter-content {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 10px;
+    min-height: 200px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    text-align: left;
+}
+
+.cursor::after {
+    content: '|';
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* MUSIC BUTTON */
+.music-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    cursor: pointer;
+    font-size: 24px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<!-- INTRO -->
+<div class="container active" id="screen-intro">
+    <h1>Hey Beautiful ✨</h1>
+    <p>I have something special for you...</p>
+    <button class="btn" onclick="startJourney()">Start Journey ❤️</button>
+</div>
+
+<!-- GALLERY -->
+<div class="container" id="screen-gallery">
+    <h1>Our Memories 📸</h1>
+    <div class="gallery-grid">
+        <div class="photo-card"><img src="img1.png.png" alt=""></div>
+        <div class="photo-card"><img src="img2.png.png" alt=""></div>
+        <div class="photo-card"><img src="img3.png.png" alt=""></div>
+        <div class="photo-card"><img src="img4.png.png" alt=""></div>
+    </div>
+    <button class="btn" onclick="nextScreen('screen-letter')">Next ❤️</button>
+</div>
+
+<!-- LETTER -->
+<div class="container" id="screen-letter">
+    <h1>For You 💌</h1>
+    <div class="letter-content">
+        <span id="typewriter-text"></span><span class="cursor"></span>
+    </div>
+    <button class="btn" id="letterBtn" style="display:none;" onclick="nextScreen('screen-proposal')">One Last Thing...</button>
+</div>
+
+<!-- PROPOSAL -->
+<div class="container" id="screen-proposal">
+    <h1>Will You Be My Valentine? 🌹</h1>
+    <button class="btn" onclick="acceptProposal()">YES 😍</button>
+    <button class="btn" id="noBtn" onmouseover="moveNo()">No 😢</button>
+</div>
+
+<!-- CELEBRATION -->
+<div class="container" id="screen-celebration">
+    <h1>I Knew It! 💖</h1>
+    <p>I love you forever ❤️</p>
+</div>
+
+<audio id="bgMusic" loop>
+<source src="music.mp3.mp3" type="audio/mp3">
+</audio>
+
+<div class="music-control" onclick="toggleMusic()">🎵</div>
+
+<script>
+
+/* CONFIG */
+const YOUR_EMAIL = "kartikmaurya100@example.com";
+const loveLetter = `Dearest Love,
+
+From the moment we started talkin, my world has been brighter. Your smile is my favorite sight, and your laughter is my favorite sound.
+
+I cherish every moment we share, and I want to create a million more memories with you, i want to talk more with u in calls and im lookin forward to it.
+
+So it's that time…
+
+HAPPY VALENTINE'S DAY MY LOVE SHREYA SAN ❤️  
+I LOVE YOU VERY MUCH.  
+Stay well and best of luck with me forever 💕
+
+Happy Valentine's Day ❤️`;
+
+/* PARTICLES */
+for(let i=0;i<25;i++){
+    const p=document.createElement("div");
+    p.className="particle";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=(8+Math.random()*10)+"s";
+    document.getElementById("particles").appendChild(p);
+}
+
+/* MUSIC */
+const music=document.getElementById("bgMusic");
+let playing=false;
+
+function toggleMusic(){
+    playing?music.pause():music.play();
+    playing=!playing;
+}
+
+/* START */
+function startJourney(){
+    music.play();
+    nextScreen('screen-gallery');
+}
+
+function nextScreen(id){
+    document.querySelectorAll(".container").forEach(c=>c.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    if(id==="screen-letter") typeWriter();
+}
+
+/* TYPEWRITER */
+let i=0;
+function typeWriter(){
+    if(i<loveLetter.length){
+        document.getElementById("typewriter-text").innerHTML+=loveLetter[i]==="\n"?"<br>":loveLetter[i];
+        i++;
+        setTimeout(typeWriter,40);
+    } else {
+        document.getElementById("letterBtn").style.display="inline-block";
+    }
+}
+
+/* NO BUTTON MOVE */
+function moveNo(){
+    const btn=document.getElementById("noBtn");
+    btn.style.position="absolute";
+    btn.style.left=Math.random()*300+"px";
+    btn.style.top=Math.random()*200+"px";
+}
+
+/* ACCEPT */
+function acceptProposal(){
+    nextScreen('screen-celebration');
+}
+</script>
+
+</body>
+</html>
